@@ -1,0 +1,16 @@
+{
+  "ExtensionSettings": {
+    "EXTENSION_ID": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://liusize1993.github.io/ai-employee-plugin/updates.xml",
+      "override_update_url": true
+    }
+  },
+  "3rdparty": {
+    "extensions": {
+      "EXTENSION_ID": {
+        "bridgeToken": "REPLACE_WITH_LOCAL_RANDOM_TOKEN"
+      }
+    }
+  }
+}
