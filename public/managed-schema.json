@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "bridgeToken": {
+      "type": "string",
+      "description": "本地桥 token，安装时随机生成"
+    }
+  }
+}

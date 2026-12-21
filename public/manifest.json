@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "AI 员工",
+  "version": "0.1.44",
+  "description": "左面 AI 头像，右面大对话框。群聊、单聊、@、转发，豆包和百度搭子已接通。",
+  "action": {
+    "default_title": "AI 员工",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.doubao.com/*",
+    "https://doubao.com/*",
+    "http://127.0.0.1:18766/*",
+    "https://dumate.baidu.com/*",
+    "http://host.docker.internal:18766/*",
+    "http://ai-employee-bridge:18766/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.doubao.com/*",
+        "https://doubao.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.doubao.com/*",
+        "https://doubao.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://dumate.baidu.com/*"
+      ],
+      "js": [
+        "baidu.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://dumate.baidu.com/*"
+      ],
+      "js": [
+        "baidu.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "update_url": "https://liusize1993.github.io/ai-employee-plugin/updates.xml",
+  "storage": {
+    "managed_schema": "managed-schema.json"
+  }
+}
