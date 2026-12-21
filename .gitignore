@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.gz
+*.tar.gz
+*.ps1
+ask*.json
+manifest-pc.json
+sync/
+release/*.zip
+release/*.crx
+bridge/token.txt
+bridge/dist/
+*.pem
+.env*
+public/icon.png

@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "@liusize1993/apple-design": "^0.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "description": "AI 员工浏览器插件，左面头像右面大对话框，豆包先接通。",
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  },
+  "name": "ai-employee-plugin",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/build-extension.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "package:crx": "node scripts/package-crx.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "type": "module",
+  "version": "0.1.44"
+}
