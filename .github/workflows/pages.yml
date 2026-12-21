@@ -1,0 +1,35 @@
+name: Deploy extension updates
+on:
+  push:
+    branches: [main]
+    paths: ["release/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode CRX
+        run: |
+          mkdir -p site
+          cp release/updates.xml site/
+          for f in release/*.crx.b64; do base64 -d "$f" > "site/$(basename "$f" .b64)"; done
+          ls -l site
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
