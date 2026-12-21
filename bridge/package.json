@@ -1,0 +1,1 @@
+{"description":"AI 员工本地桥服务，只监听 127.0.0.1:18766，Muse 用 curl 派活，插件轮询取活回写。","name":"ai-employee-bridge","private":true,"scripts":{"build":"esbuild src/server.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/server.js","start":"node dist/server.js"},"type":"module","version":"0.1.9"}
